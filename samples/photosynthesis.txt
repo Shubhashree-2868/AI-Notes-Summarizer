@@ -1,0 +1,12 @@
+Photosynthesis is the process by which green plants make their own food using sunlight.
+It takes place in the chloroplasts, which contain a green pigment called chlorophyll.
+Chlorophyll absorbs light energy, mainly from the red and blue parts of the spectrum.
+Plants take in carbon dioxide from the air through small pores called stomata.
+Water is absorbed from the soil by the roots and carried to the leaves through the xylem.
+The process has two stages: the light-dependent reactions and the Calvin cycle.
+The light-dependent reactions happen in the thylakoid membranes and produce ATP and NADPH.
+Water is split during these reactions, releasing oxygen as a by-product.
+The Calvin cycle takes place in the stroma of the chloroplast.
+In the Calvin cycle, ATP and NADPH are used to turn carbon dioxide into glucose.
+The rate of photosynthesis depends on light intensity, carbon dioxide level and temperature.
+Photosynthesis is important because it provides food and oxygen for almost all life on Earth.

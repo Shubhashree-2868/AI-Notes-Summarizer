@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-Based Notes Summariser</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside>
+    <p class="brand">Notes <span>Summariser</span></p>
+    <nav aria-label="Main">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#summarise">Summarise</a>
+      <a href="#history">History</a>
+      <a href="#about">About</a>
+    </nav>
+    <p id="engine-status"></p>
+  </aside>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section id="dashboard" class="view">
+      <h1>Dashboard</h1>
+      <div class="stats">
+        <div><strong id="stat-documents">0</strong>documents summarised</div>
+        <div><strong id="stat-words">0</strong>words processed</div>
+        <div><strong id="stat-pdfs">0</strong>PDF files</div>
+      </div>
+      <a class="button primary" href="#summarise">Summarise new notes</a>
+      <h2>Recent summaries</h2>
+      <ul id="recent" class="list"></ul>
+    </section>
+
+    <section id="summarise" class="view">
+      <h1>Summarise notes</h1>
+      <div class="card">
+        <label id="drop" for="file">
+          <b>Drop a PDF or TXT file here</b>
+          <span>or click to choose one (up to 5 MB)</span>
+          <input id="file" type="file" accept=".pdf,.txt">
+        </label>
+        <p id="file-name" class="muted">No file chosen. You can also paste text below.</p>
+        <textarea id="text" placeholder="Paste your notes here" aria-label="Notes"></textarea>
+        <div class="row">
+          <span id="count" class="muted grow">0 words</span>
+          <label>AI engine
+            <select id="mode">
+              <option value="auto">Automatic</option>
+              <option value="gemini">Gemini AI</option>
+              <option value="offline">Offline NLP</option>
+            </select>
+          </label>
+          <button id="clear">Clear</button>
+          <button id="go" class="primary">Summarise</button>
+        </div>
+      </div>
+
+      <div id="output" hidden>
+        <div class="row">
+          <h2 id="result-title" class="grow"></h2>
+          <button id="copy">Copy</button>
+          <a id="download" class="button">Download TXT</a>
+        </div>
+        <p id="meta" class="muted"></p>
+        <div class="columns">
+          <div class="card">
+            <h3>Original text</h3>
+            <div id="original" class="scroll"></div>
+          </div>
+          <div class="card">
+            <div class="tabs" role="group" aria-label="Summary type">
+              <button data-tab="short">Short</button>
+              <button data-tab="detailed">Detailed</button>
+              <button data-tab="bullets">Bullet points</button>
+              <button data-tab="important">Important points</button>
+            </div>
+            <div id="summary" class="scroll"></div>
+            <h3>Keywords</h3>
+            <div id="keywords"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="view">
+      <h1>History</h1>
+      <input id="search" type="search" placeholder="Search by name" aria-label="Search history">
+      <ul id="history-list" class="list"></ul>
+    </section>
+
+    <section id="about" class="view">
+      <h1>About</h1>
+      <div class="card">
+        <p>This college mini-project turns long notes into revision material.</p>
+        <p><b>Gemini AI</b> writes new sentences (abstractive summary). It needs an API key and internet, and your notes are sent to Google.</p>
+        <p><b>Offline NLP</b> uses TF-IDF and TextRank to choose the most important sentences (extractive summary). Notes stay on your computer.</p>
+        <p>Always check a summary against your original notes before an exam.</p>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+A computer network is a group of two or more devices that are connected to share data and resources.
+Networks are classified by size into PAN, LAN, MAN and WAN.
+A Local Area Network covers a small area such as a home, a college lab or an office.
+A Wide Area Network connects devices across countries, and the Internet is the largest example.
+A protocol is a set of rules that devices follow to communicate with each other.
+The OSI model divides network communication into seven layers.
+The seven layers are physical, data link, network, transport, session, presentation and application.
+The network layer is responsible for logical addressing and routing packets between networks.
+The transport layer provides end-to-end delivery using protocols such as TCP and UDP.
+TCP is reliable because it uses acknowledgements and retransmits lost packets.
+UDP is faster than TCP but it does not guarantee delivery.
+A router forwards packets between different networks, while a switch connects devices inside one network.
+An IP address is a unique number that identifies a device on a network.
+Firewalls are important because they filter traffic and block unauthorised access.
